@@ -42,7 +42,7 @@ export function LayoutShell({
 
   if (authStandalone) {
     return (
-      <div className="h-dvh w-full overflow-hidden flex items-center justify-center bg-surface-light dark:bg-surface">
+      <div className="min-h-dvh w-full flex items-center justify-center bg-transparent">
         {children}
       </div>
     );

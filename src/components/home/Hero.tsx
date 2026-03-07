@@ -38,13 +38,13 @@ export function Hero({ locale, dict }: { locale: Locale; dict: Dictionary }) {
         >
           <Link
             href={`/${locale}/projects`}
-            className="inline-flex items-center justify-center px-6 py-3 rounded-xl font-medium bg-gradient-cta text-white hover:opacity-95 focus:outline-none focus:ring-2 focus:ring-system-blue focus:ring-offset-2 dark:focus:ring-offset-surface transition-all duration-200 cursor-pointer shadow-lg shadow-system-blue/20"
+            className="inline-flex items-center justify-center px-6 py-3 rounded-xl font-medium bg-gradient-cta text-white hover:opacity-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-system-blue focus-visible:ring-offset-2 dark:focus-visible:ring-offset-surface transition-all duration-200 cursor-pointer shadow-lg shadow-system-blue/20"
           >
             {dict.home.viewProjects}
           </Link>
           <Link
             href={`/${locale}/blog`}
-            className="inline-flex items-center justify-center px-6 py-3 rounded-xl font-medium glass border border-black/8 dark:border-white/15 hover:bg-black/5 dark:hover:bg-white/10 transition-colors duration-200 cursor-pointer focus:outline-none focus:ring-2 focus:ring-system-blue focus:ring-offset-2 dark:focus:ring-offset-surface text-text-primary-light dark:text-text-primary-dark"
+            className="inline-flex items-center justify-center px-6 py-3 rounded-xl font-medium glass border border-black/8 dark:border-white/15 hover:bg-black/5 dark:hover:bg-white/10 transition-colors duration-200 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-system-blue focus-visible:ring-offset-2 dark:focus-visible:ring-offset-surface text-text-primary-light dark:text-text-primary-dark"
           >
             {dict.home.readBlog}
           </Link>

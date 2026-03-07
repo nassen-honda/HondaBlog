@@ -27,13 +27,13 @@ export default async function AdminDashboardPage({
   return (
     <main className="flex gap-4 h-full min-w-[750px] min-h-0 flex-col overflow-hidden">
       <div className="pt-4 mb-2 flex shrink-0 items-center justify-between">
-        <h1 className="font-heading text-lg font-bold text-text-primary-light dark:text-text-primary-dark">
+        <h1 className="font-heading text-3xl font-bold text-text-primary-light dark:text-text-primary-dark">
           {dict.admin.dashboard}
         </h1>
       </div>
 
       <div className="grid shrink-0 gap-2 sm:grid-cols-3 mb-3">
-        <div className="rounded-lg border border-black/10 dark:border-white/10 bg-white dark:bg-white/5 p-2.5 transition-colors duration-200 hover:border-black/15 dark:hover:border-white/15">
+        <div className="rounded-lg border border-black/10 dark:border-white/10 bg-white dark:bg-white/5 p-4 transition-colors duration-200 hover:border-black/15 dark:hover:border-white/15">
           <p className="text-[11px] text-text-muted-light dark:text-text-muted-dark mb-0.5">
             {dict.admin.totalPosts}
           </p>
@@ -78,7 +78,7 @@ export default async function AdminDashboardPage({
 
       <div className="grid min-h-0 flex-1 gap-3 md:grid-cols-2 overflow-hidden">
         <section className="flex min-h-0 flex-col overflow-hidden">
-          <h2 className="font-heading shrink-0 text-sm font-semibold text-text-primary-light dark:text-text-primary-dark mb-1.5">
+          <h2 className="font-heading shrink-0 text-lg font-semibold text-text-primary-light dark:text-text-primary-dark mb-3">
             {dict.admin.recentPosts}
           </h2>
           {recentPosts.length === 0 ? (
@@ -86,12 +86,12 @@ export default async function AdminDashboardPage({
               {dict.admin.noPosts}
             </p>
           ) : (
-            <ul className="min-h-0 space-y-1 overflow-hidden">
+            <ul className="flex flex-col min-h-0 space-y-1 overflow-hidden">
               {recentPosts.map((p) => (
                 <li key={p.id} className="shrink-0">
                   <Link
                     href={`/${locale}/admin/posts`}
-                    className="flex items-center justify-between gap-2 rounded-lg border border-black/10 dark:border-white/10 px-2.5 py-1.5 text-xs text-text-primary-light dark:text-text-primary-dark hover:bg-black/5 dark:hover:bg-white/5 transition-colors duration-200 cursor-pointer"
+                    className="flex items-center justify-between gap-2 rounded-lg border border-black/10 dark:border-white/10 px-2.5 py-3.5 text-xs text-text-primary-light dark:text-text-primary-dark bg-white hover:bg-black/5 dark:hover:bg-white/5 transition-colors duration-200 cursor-pointer"
                   >
                     <span className="truncate font-medium">{p.title}</span>
                     <span className="shrink-0 text-[10px] text-text-muted-light dark:text-text-muted-dark">
@@ -106,7 +106,7 @@ export default async function AdminDashboardPage({
           )}
         </section>
         <section className="flex min-h-0 flex-col overflow-hidden">
-          <h2 className="font-heading shrink-0 text-sm font-semibold text-text-primary-light dark:text-text-primary-dark mb-1.5">
+          <h2 className="font-heading shrink-0 text-lg font-semibold text-text-primary-light dark:text-text-primary-dark mb-3">
             {dict.admin.recentProjects}
           </h2>
           {recentProjects.length === 0 ? (
@@ -114,12 +114,12 @@ export default async function AdminDashboardPage({
               {dict.admin.noProjects}
             </p>
           ) : (
-            <ul className="min-h-0 space-y-1 overflow-hidden">
+            <ul className="flex flex-col min-h-0 space-y-1 overflow-hidden">
               {recentProjects.map((p) => (
                 <li key={p.id} className="shrink-0">
                   <Link
                     href={`/${locale}/admin/projects`}
-                    className="flex items-center justify-between gap-2 rounded-lg border border-black/10 dark:border-white/10 px-2.5 py-1.5 text-xs text-text-primary-light dark:text-text-primary-dark hover:bg-black/5 dark:hover:bg-white/5 transition-colors duration-200 cursor-pointer"
+                    className="flex items-center justify-between gap-2 rounded-lg border border-black/10 dark:border-white/10 px-2.5 py-3.5 text-xs text-text-primary-light dark:text-text-primary-dark bg-white hover:bg-black/5 dark:hover:bg-white/5 transition-colors duration-200 cursor-pointer"
                   >
                     <span className="truncate font-medium">{p.title}</span>
                     <span className="shrink-0 text-[10px] text-text-muted-light dark:text-text-muted-dark">

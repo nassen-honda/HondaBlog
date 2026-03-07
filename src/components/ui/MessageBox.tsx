@@ -86,7 +86,7 @@ function MessageBoxPortal({
           <button
             type="button"
             onClick={onCancel}
-            className="rounded-lg border border-black/10 dark:border-white/20 px-4 py-2 text-sm font-medium text-text-primary-light dark:text-text-primary-dark hover:bg-black/5 dark:hover:bg-white/5 transition-colors cursor-pointer focus:outline-none focus:ring-2 focus:ring-system-blue"
+            className="rounded-lg border border-black/10 dark:border-white/20 px-4 py-2 text-sm font-medium text-text-primary-light dark:text-text-primary-dark hover:bg-black/5 dark:hover:bg-white/5 transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-system-blue"
           >
             {cancelLabel}
           </button>
@@ -95,8 +95,8 @@ function MessageBoxPortal({
             onClick={onConfirm}
             className={
               danger
-                ? "rounded-lg px-4 py-2 text-sm font-medium text-white bg-red-600 hover:bg-red-700 transition-colors cursor-pointer focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2 dark:focus:ring-offset-surface"
-                : "rounded-lg px-4 py-2 text-sm font-medium text-white bg-system-blue hover:opacity-90 transition-opacity cursor-pointer focus:outline-none focus:ring-2 focus:ring-system-blue focus:ring-offset-2 dark:focus:ring-offset-surface"
+                ? "rounded-lg px-4 py-2 text-sm font-medium text-white bg-red-600 hover:bg-red-700 transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-surface"
+                : "rounded-lg px-4 py-2 text-sm font-medium text-white bg-system-blue hover:opacity-90 transition-opacity cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-system-blue focus-visible:ring-offset-2 dark:focus-visible:ring-offset-surface"
             }
           >
             {confirmLabel}

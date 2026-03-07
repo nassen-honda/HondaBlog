@@ -32,7 +32,7 @@ export function AdminProjectsFilters({
           name="search"
           defaultValue={search}
           placeholder={dict.admin.search}
-          className="w-48 rounded-lg border border-black/10 dark:border-white/20 bg-white dark:bg-white/5 py-2 pl-9 pr-3 text-sm text-text-primary-light dark:text-text-primary-dark focus:outline-none focus:ring-2 focus:ring-system-blue"
+          className="w-48 rounded-lg border border-black/10 dark:border-white/20 bg-white dark:bg-white/5 py-2 pl-9 pr-3 text-sm text-text-primary-light dark:text-text-primary-dark focus:outline-none focus-visible:ring-2 focus-visible:ring-system-blue"
         />
       </div>
       <label htmlFor="admin-projects-locale" className="sr-only">
@@ -42,7 +42,7 @@ export function AdminProjectsFilters({
         id="admin-projects-locale"
         name="locale"
         defaultValue={localeFilter}
-        className="rounded-lg border border-black/10 dark:border-white/20 bg-white dark:bg-white/5 px-3 py-2 text-sm text-text-primary-light dark:text-text-primary-dark focus:outline-none focus:ring-2 focus:ring-system-blue cursor-pointer"
+        className="select-arrow rounded-lg border border-black/10 dark:border-white/20 bg-white dark:bg-white/5 px-3 py-2 text-sm text-text-primary-light dark:text-text-primary-dark focus:outline-none focus-visible:ring-2 focus-visible:ring-system-blue cursor-pointer"
       >
         <option value="all">{dict.admin.all}</option>
         {(Object.entries(localeNames) as [keyof typeof localeNames, string][]).map(([value, label]) => (

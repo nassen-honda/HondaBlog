@@ -6,7 +6,9 @@ import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 import type { Dictionary } from "@/i18n/get-dictionary";
 import type { Locale } from "@/i18n/config";
-import { useGlobalLoading } from "@/components/providers/GlobalLoadingProvider";
+import { useThrottledCallback } from "@/hooks/useThrottledCallback";
+
+const SUBMIT_THROTTLE_MS = 600;
 
 export function LoginForm({
   locale,
@@ -22,13 +24,10 @@ export function LoginForm({
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const router = useRouter();
-  const { show: showGlobalLoading, hide: hideGlobalLoading } = useGlobalLoading();
 
-  async function handleSubmit(e: React.FormEvent) {
-    e.preventDefault();
+  const runSubmit = useThrottledCallback(async () => {
     setError(null);
     setLoading(true);
-    showGlobalLoading();
     try {
       const supabase = createClient();
       const { error: err } = await supabase.auth.signInWithPassword({ email, password });
@@ -44,8 +43,12 @@ export function LoginForm({
       router.refresh();
     } finally {
       setLoading(false);
-      hideGlobalLoading();
     }
+  }, SUBMIT_THROTTLE_MS);
+
+  async function handleSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    runSubmit();
   }
 
   return (
@@ -86,9 +89,16 @@ export function LoginForm({
       <button
         type="submit"
         disabled={loading}
-        className="w-full rounded-xl py-2.5 font-medium bg-system-blue text-white hover:opacity-90 disabled:opacity-60 transition-opacity cursor-pointer focus:outline-none focus:ring-2 focus:ring-system-blue focus:ring-offset-2 dark:focus:ring-offset-surface"
+        className="w-full rounded-xl py-2.5 font-medium bg-system-blue text-white hover:opacity-90 disabled:opacity-60 transition-opacity cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-system-blue focus-visible:ring-offset-2 dark:focus-visible:ring-offset-surface inline-flex items-center justify-center gap-2"
       >
-        {dict.auth.login}
+        {loading ? (
+          <>
+            <span className="h-4 w-4 rounded-full border-2 border-white border-t-transparent animate-spin" aria-hidden />
+            {dict.auth.login}
+          </>
+        ) : (
+          dict.auth.login
+        )}
       </button>
       <p className="text-sm text-text-muted-light dark:text-text-muted-dark">
         <Link href={`/${locale}/register${redirect ? `?redirect=${encodeURIComponent(redirect)}` : ""}`} className="text-system-blue hover:underline cursor-pointer">

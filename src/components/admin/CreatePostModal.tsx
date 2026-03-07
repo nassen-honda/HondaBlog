@@ -8,8 +8,10 @@ import { createPost } from "@/app/[locale]/admin/actions/posts";
 import { localeNames } from "@/i18n/config";
 import { MODAL_OVERLAY_CLASS, MODAL_BACKDROP_CLASS, MODAL_CONTENT_CLASS } from "@/constants";
 import { useGlobalLoading } from "@/components/providers/GlobalLoadingProvider";
+import { useThrottledCallback } from "@/hooks/useThrottledCallback";
 
 const requiredMark = <span className="text-red-500 dark:text-red-400" aria-hidden>*</span>;
+const SUBMIT_THROTTLE_MS = 600;
 
 export function CreatePostModal({
   locale,
@@ -48,10 +50,15 @@ export function CreatePostModal({
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    const form = e.currentTarget;
+    runSubmit(form);
+  }
+
+  const runSubmit = useThrottledCallback<(form: HTMLFormElement) => Promise<void>>(
+    async (form: HTMLFormElement) => {
     setError(null);
     setPending(true);
     showGlobalLoading();
-    const form = e.currentTarget;
     const formData = new FormData(form);
     const content = contentRef.current?.value ?? formData.get("content");
     if (content) formData.set("content", content as string);
@@ -67,7 +74,7 @@ export function CreatePostModal({
       setPending(false);
       hideGlobalLoading();
     }
-  }
+  }, SUBMIT_THROTTLE_MS);
 
   const today = new Date().toISOString().slice(0, 10);
 
@@ -87,7 +94,7 @@ export function CreatePostModal({
           <button
             type="button"
             onClick={onClose}
-            className="p-2 rounded-lg text-text-muted-light dark:text-text-muted-dark hover:bg-black/5 dark:hover:bg-white/5 transition-colors cursor-pointer focus:outline-none focus:ring-2 focus:ring-system-blue"
+            className="p-2 rounded-lg text-text-muted-light dark:text-text-muted-dark hover:bg-black/5 dark:hover:bg-white/5 transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-system-blue"
             aria-label={dict.nav.closeMenu}
           >
             <X className="h-5 w-5" aria-hidden />
@@ -102,7 +109,7 @@ export function CreatePostModal({
               </p>
             )}
             <div className="grid h-full min-h-0 grid-cols-1 gap-4 lg:grid-cols-2">
-              <div className="flex flex-col gap-3 overflow-hidden">
+              <div className="flex flex-col gap-3 p-3 overflow-hidden">
                 <div>
                   <label htmlFor="modal-post-title" className="label-base">{dict.admin.title} {requiredMark}</label>
                   <input id="modal-post-title" name="title" required className="input-base" />

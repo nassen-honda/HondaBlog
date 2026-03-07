@@ -44,7 +44,7 @@ export default async function AdminPostsPage({
         <div className="flex items-center gap-2">
           <Link
             href={`/${locale}/admin`}
-            className="rounded-lg p-2 text-text-muted-light dark:text-text-muted-dark hover:bg-black/5 dark:hover:bg-white/5 hover:text-text-primary-light dark:hover:text-text-primary-dark transition-colors duration-200 cursor-pointer focus:outline-none focus:ring-2 focus:ring-system-blue"
+            className="rounded-lg p-2 text-text-muted-light dark:text-text-muted-dark hover:bg-black/5 dark:hover:bg-white/5 hover:text-text-primary-light dark:hover:text-text-primary-dark transition-colors duration-200 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-system-blue"
             aria-label={dict.admin.backToPosts}
           >
             <ArrowLeft className="h-5 w-5 shrink-0" aria-hidden />

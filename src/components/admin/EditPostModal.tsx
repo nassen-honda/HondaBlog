@@ -9,8 +9,10 @@ import { localeNames } from "@/i18n/config";
 import { MODAL_OVERLAY_CLASS, MODAL_BACKDROP_CLASS, MODAL_CONTENT_CLASS } from "@/constants";
 import { useGlobalLoading } from "@/components/providers/GlobalLoadingProvider";
 import { useMessageBox } from "@/components/ui/MessageBox";
+import { useThrottledCallback } from "@/hooks/useThrottledCallback";
 
 const requiredMark = <span className="text-red-500 dark:text-red-400" aria-hidden>*</span>;
+const SUBMIT_THROTTLE_MS = 600;
 
 export function EditPostModal({
   locale,
@@ -56,10 +58,13 @@ export function EditPostModal({
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    runSubmit(e.currentTarget);
+  }
+
+  const runSubmit = useThrottledCallback(async (form: HTMLFormElement) => {
     setError(null);
     setPending(true);
     showGlobalLoading();
-    const form = e.currentTarget;
     const formData = new FormData(form);
     const content = contentRef.current?.value ?? formData.get("content");
     if (content) formData.set("content", content as string);
@@ -75,7 +80,7 @@ export function EditPostModal({
       setPending(false);
       hideGlobalLoading();
     }
-  }
+  }, SUBMIT_THROTTLE_MS);
 
   async function handleDelete() {
     const ok = await messageBox.confirm({
@@ -114,7 +119,7 @@ export function EditPostModal({
           <button
             type="button"
             onClick={onClose}
-            className="p-2 rounded-lg text-text-muted-light dark:text-text-muted-dark hover:bg-black/5 dark:hover:bg-white/5 transition-colors cursor-pointer focus:outline-none focus:ring-2 focus:ring-system-blue"
+            className="p-2 rounded-lg text-text-muted-light dark:text-text-muted-dark hover:bg-black/5 dark:hover:bg-white/5 transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-system-blue"
             aria-label={dict.nav.closeMenu}
           >
             <X className="h-5 w-5" aria-hidden />

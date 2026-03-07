@@ -35,15 +35,11 @@ export default async function BlogPage({
   );
 
   return (
-    <main className="min-h-screen pt-24 pb-20 px-4 md:px-6">
+    <main className="min-h-screen pt-12 pb-20 px-4 md:px-6">
       <div className="mx-auto max-w-6xl">
-        <h1 className="section-heading font-heading text-text-primary-light dark:text-text-primary-dark mb-2">
-          <span className="section-heading-prefix" aria-hidden>⟩</span>
+        <h1 className="section-heading font-heading text-text-primary-light dark:text-text-primary-dark mb-6 text-3xl font-bold">
           {dict.blog.title}
         </h1>
-        <p className="text-text-muted-light dark:text-text-muted-dark mb-12">
-          {dict.blog.subtitle}
-        </p>
         <TagFilter
           initialPosts={initialPosts}
           initialHasMore={initialHasMore}
