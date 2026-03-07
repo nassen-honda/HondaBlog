@@ -13,10 +13,11 @@ export interface Comment {
 }
 
 export async function getComments(
-  supabase: SupabaseClient,
+  supabase: SupabaseClient | null,
   entityType: CommentEntityType,
   entityId: string
 ): Promise<Comment[]> {
+  if (!supabase) return [];
   const { data, error } = await supabase
     .from("comments")
     .select(`

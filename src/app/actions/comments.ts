@@ -17,6 +17,7 @@ export async function createComment(
   if (!trimmed) return { error: "Content required" };
 
   const supabase = await createClient();
+  if (!supabase) return { error: "Service unavailable" };
   const { error } = await supabase.from("comments").insert({
     entity_type: entityType,
     entity_id: entityId,
@@ -37,6 +38,7 @@ export async function deleteComment(
   if (!user) return { error: "Unauthorized" };
 
   const supabase = await createClient();
+  if (!supabase) return { error: "Service unavailable" };
   const { data: comment, error: fetchError } = await supabase
     .from("comments")
     .select("user_id")

@@ -40,6 +40,7 @@ export async function POST(request: Request) {
   if (!trimmed) return NextResponse.json({ error: "content required" }, { status: 400 });
 
   const supabase = await createClient();
+  if (!supabase) return NextResponse.json({ error: "Service unavailable" }, { status: 503 });
   const { data, error } = await supabase
     .from("comments")
     .insert({

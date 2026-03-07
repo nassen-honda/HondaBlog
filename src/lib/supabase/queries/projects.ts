@@ -1,7 +1,8 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { Project } from "@/data/projects";
 
-export async function getProjects(supabase: SupabaseClient): Promise<Project[]> {
+export async function getProjects(supabase: SupabaseClient | null): Promise<Project[]> {
+  if (!supabase) return [];
   const { data, error } = await supabase
     .from("projects")
     .select("title, description, slug, tags, image, link")
@@ -18,9 +19,10 @@ export async function getProjects(supabase: SupabaseClient): Promise<Project[]> 
 }
 
 export async function getProjectBySlug(
-  supabase: SupabaseClient,
+  supabase: SupabaseClient | null,
   slug: string
 ): Promise<(Project & { id: string }) | null> {
+  if (!supabase) return null;
   const { data, error } = await supabase
     .from("projects")
     .select("id, title, description, slug, tags, image, link, content")
@@ -44,9 +46,10 @@ export interface ProjectRow extends Project {
 }
 
 export async function getProjectsForAdmin(
-  supabase: SupabaseClient,
+  supabase: SupabaseClient | null,
   opts?: { search?: string }
 ): Promise<ProjectRow[]> {
+  if (!supabase) return [];
   let q = supabase
     .from("projects")
     .select("id, title, description, slug, tags, image, link, content")
@@ -70,9 +73,10 @@ export async function getProjectsForAdmin(
 }
 
 export async function getProjectById(
-  supabase: SupabaseClient,
+  supabase: SupabaseClient | null,
   id: string
 ): Promise<ProjectRow | null> {
+  if (!supabase) return null;
   const { data, error } = await supabase
     .from("projects")
     .select("id, title, description, slug, tags, image, link, content")

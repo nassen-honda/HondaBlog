@@ -28,7 +28,8 @@ function rowToMeta(row: {
   };
 }
 
-export async function getPosts(supabase: SupabaseClient): Promise<PostMeta[]> {
+export async function getPosts(supabase: SupabaseClient | null): Promise<PostMeta[]> {
+  if (!supabase) return [];
   const { data, error } = await supabase
     .from("posts")
     .select("title, description, date, tags, slug")
@@ -39,9 +40,10 @@ export async function getPosts(supabase: SupabaseClient): Promise<PostMeta[]> {
 }
 
 export async function getPostsForAdmin(
-  supabase: SupabaseClient,
+  supabase: SupabaseClient | null,
   opts?: { search?: string; status?: string }
 ): Promise<(PostMeta & { status: string; id: string })[]> {
+  if (!supabase) return [];
   let q = supabase
     .from("posts")
     .select("id, title, description, date, tags, slug, status")
@@ -63,9 +65,10 @@ export async function getPostsForAdmin(
 }
 
 export async function getPostBySlug(
-  supabase: SupabaseClient,
+  supabase: SupabaseClient | null,
   slug: string
 ): Promise<(Post & { id: string }) | null> {
+  if (!supabase) return null;
   const { data, error } = await supabase
     .from("posts")
     .select("id, title, description, date, tags, slug, content")
@@ -86,9 +89,10 @@ export interface PostRow extends Post {
 }
 
 export async function getPostById(
-  supabase: SupabaseClient,
+  supabase: SupabaseClient | null,
   id: string
 ): Promise<PostRow | null> {
+  if (!supabase) return null;
   const { data, error } = await supabase
     .from("posts")
     .select("id, title, description, date, tags, slug, content, status")

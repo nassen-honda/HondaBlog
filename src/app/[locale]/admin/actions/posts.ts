@@ -13,6 +13,7 @@ export async function createPost(
   if (!(await requireAdmin())) return { error: "Unauthorized" };
   try {
     const supabase = await createClient();
+    if (!supabase) return { error: "Service unavailable" };
     const title = formData.get("title") as string;
     const description = formData.get("description") as string;
     const slug = formData.get("slug") as string;
@@ -49,6 +50,7 @@ export async function updatePost(
   if (!(await requireAdmin())) return { error: "Unauthorized" };
   try {
     const supabase = await createClient();
+    if (!supabase) return { error: "Service unavailable" };
     const title = formData.get("title") as string;
     const description = formData.get("description") as string;
     const slug = formData.get("slug") as string;
@@ -88,6 +90,7 @@ export async function deletePost(
 ): Promise<void> {
   if (!(await requireAdmin())) return;
   const supabase = await createClient();
+  if (!supabase) return;
   await supabase.from("posts").delete().eq("id", id);
   revalidatePath("/");
   revalidatePath(`/${locale}/blog`);

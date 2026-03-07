@@ -4,6 +4,7 @@ export type UserRole = "user" | "admin";
 
 export async function getCurrentUser() {
   const supabase = await createClient();
+  if (!supabase) return null;
   const {
     data: { user },
   } = await supabase.auth.getUser();
@@ -14,6 +15,7 @@ export async function getCurrentUserRole(): Promise<UserRole | null> {
   const user = await getCurrentUser();
   if (!user) return null;
   const supabase = await createClient();
+  if (!supabase) return null;
   const { data } = await supabase
     .from("profiles")
     .select("role")
