@@ -21,9 +21,9 @@ interface PageProps {
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
-  const { slug } = await params;
+  const { slug, locale } = await params;
   const supabase = await createClient();
-  const project = await getProjectBySlug(supabase, slug);
+  const project = await getProjectBySlug(supabase, slug, locale);
   if (!project) return { title: "Project not found" };
   return {
     title: project.title,
@@ -39,7 +39,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
   const { locale, slug } = await params;
   const dict = getDictionary(locale as Locale);
   const supabase = await createClient();
-  const project = await getProjectBySlug(supabase, slug);
+  const project = await getProjectBySlug(supabase, slug, locale);
   if (!project) notFound();
 
   const [contentResult, comments, user, role] = await Promise.all([

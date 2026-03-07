@@ -9,7 +9,7 @@ export function Footer({ locale, dict }: { locale: Locale; dict: Dictionary }) {
       role="contentinfo"
       aria-label="Site footer"
     >
-      <div className="mx-auto max-w-6xl px-4 py-12 md:py-16">
+      <div className="mx-auto max-w-6xl px-4 py-12">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6">
           <nav
             className="flex flex-wrap gap-x-6 gap-y-2"

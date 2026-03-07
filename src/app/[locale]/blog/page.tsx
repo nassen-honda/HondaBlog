@@ -1,8 +1,10 @@
 import { createClient } from "@/lib/supabase/server";
-import { getPosts } from "@/lib/supabase/queries/posts";
+import { getPostsPage } from "@/lib/supabase/queries/posts";
 import { TagFilter } from "@/components/blog/TagFilter";
 import { getDictionary } from "@/i18n/get-dictionary";
 import type { Locale } from "@/i18n/config";
+
+const PAGE_SIZE = 12;
 
 export async function generateMetadata({
   params,
@@ -25,7 +27,12 @@ export default async function BlogPage({
   const { locale } = await params;
   const dict = getDictionary(locale as Locale);
   const supabase = await createClient();
-  const posts = await getPosts(supabase);
+  const { items: initialPosts, hasMore: initialHasMore } = await getPostsPage(
+    supabase,
+    locale,
+    1,
+    PAGE_SIZE
+  );
 
   return (
     <main className="min-h-screen pt-24 pb-20 px-4 md:px-6">
@@ -37,7 +44,12 @@ export default async function BlogPage({
         <p className="text-text-muted-light dark:text-text-muted-dark mb-12">
           {dict.blog.subtitle}
         </p>
-        <TagFilter posts={posts} locale={locale as Locale} dict={dict} />
+        <TagFilter
+          initialPosts={initialPosts}
+          initialHasMore={initialHasMore}
+          locale={locale as Locale}
+          dict={dict}
+        />
       </div>
     </main>
   );

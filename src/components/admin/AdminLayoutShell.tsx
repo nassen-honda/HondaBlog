@@ -24,14 +24,14 @@ export function AdminLayoutShell({
     <main
       className={
         oneScreen
-          ? "flex min-h-0 flex-1 flex-col overflow-hidden py-4 px-4 md:px-6"
+          ? "flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden py-4 px-4 md:px-6"
           : "flex-1 overflow-auto py-4 px-4 md:px-6"
       }
     >
       <div
         className={
           oneScreen
-            ? "mx-auto flex h-full min-h-0 max-w-4xl flex-col"
+            ? "mx-auto flex min-h-0 min-w-0 flex-1 flex-col max-w-4xl"
             : "mx-auto max-w-4xl"
         }
       >

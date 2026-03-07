@@ -13,7 +13,7 @@ export async function ProjectShowcase({
   dict: Dictionary;
 }) {
   const supabase = await createClient();
-  const projects = await getProjects(supabase);
+  const projects = await getProjects(supabase, locale);
   const featured = projects.slice(0, 3);
 
   return (
@@ -28,10 +28,10 @@ export async function ProjectShowcase({
           linkLabel={dict.home.viewAll}
           href={`/${locale}/projects`}
         />
-        <div className="grid w-full grid-cols-1 gap-5 md:gap-6 items-stretch">
+        <div className="grid w-full grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5 items-stretch">
           {featured.map((project, i) => (
             <div key={project.slug} className="min-h-0 w-full flex">
-              <ProjectCard project={project} locale={locale} featured={i === 0} />
+              <ProjectCard project={project} locale={locale} featured={i === 0} compact />
             </div>
           ))}
         </div>

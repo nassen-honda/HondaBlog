@@ -13,10 +13,12 @@ export function ProjectCard({
   project,
   locale,
   featured = false,
+  compact = false,
 }: {
   project: Project;
   locale: Locale;
   featured?: boolean;
+  compact?: boolean;
 }) {
   const href = `/${locale}/projects/${project.slug}`;
 
@@ -32,24 +34,24 @@ export function ProjectCard({
         href={href}
         className="card-base block h-full w-full overflow-hidden"
       >
-        <div className="relative aspect-video w-full bg-surface-light overflow-hidden">
+        <div className={`relative w-full bg-surface-light overflow-hidden ${compact ? "aspect-[4/3]" : "aspect-video"}`}>
           <Image
             src={project.image ?? placeholder}
             alt=""
             fill
             className="object-cover opacity-90 group-hover:opacity-100 transition-opacity duration-200"
-            sizes={featured ? "100vw" : "(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"}
+            sizes={featured && !compact ? "100vw" : "(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"}
           />
           <div className="absolute inset-0 bg-gradient-to-t from-surface/90 to-transparent opacity-50" />
         </div>
-        <div className="p-5">
-          <h3 className="font-heading font-semibold text-lg text-text-primary-light dark:text-text-primary-dark group-hover:text-system-blue transition-colors duration-200">
+        <div className={compact ? "p-4 space-y-1.5" : "p-5"}>
+          <h3 className={`font-heading font-semibold text-text-primary-light dark:text-text-primary-dark group-hover:text-system-blue transition-colors duration-200 ${compact ? "text-base" : "text-lg"}`}>
             {project.title}
           </h3>
-          <p className="mt-1 text-sm text-text-muted-light dark:text-text-muted-dark line-clamp-2">
+          <p className={`text-sm text-text-muted-light dark:text-text-muted-dark line-clamp-2 ${compact ? "" : "mt-1"}`}>
             {project.description}
           </p>
-          <div className="mt-3 flex flex-wrap gap-2">
+          <div className={`flex flex-wrap gap-1.5 ${compact ? "mt-2" : "mt-3"}`}>
             {project.tags.slice(0, 3).map((tag) => (
               <span
                 key={tag}

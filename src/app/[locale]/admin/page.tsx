@@ -14,15 +14,15 @@ export default async function AdminDashboardPage({
   const { locale } = await params;
   const dict = getDictionary(locale as Locale);
   const supabase = await createClient();
-  const [posts, projects] = await Promise.all([
-    getPostsForAdmin(supabase),
-    getProjectsForAdmin(supabase),
+  const [postsResult, projectsResult] = await Promise.all([
+    getPostsForAdmin(supabase, { page: 1, pageSize: 20 }),
+    getProjectsForAdmin(supabase, { page: 1, pageSize: 20 }),
   ]);
-  const totalPosts = posts.length;
-  const publishedPosts = posts.filter((p) => p.status === "published").length;
-  const totalProjects = projects.length;
-  const recentPosts = posts.slice(0, 3);
-  const recentProjects = projects.slice(0, 3);
+  const totalPosts = postsResult.total;
+  const publishedPosts = postsResult.items.filter((p) => p.status === "published").length;
+  const totalProjects = projectsResult.total;
+  const recentPosts = postsResult.items.slice(0, 3);
+  const recentProjects = projectsResult.items.slice(0, 3);
 
   return (
     <main className="flex gap-4 h-full min-w-[750px] min-h-0 flex-col overflow-hidden">

@@ -13,7 +13,7 @@ export async function BlogPreview({
   dict: Dictionary;
 }) {
   const supabase = await createClient();
-  const allPosts = await getPosts(supabase);
+  const allPosts = await getPosts(supabase, locale);
   const posts = allPosts.slice(0, 6);
 
   return (

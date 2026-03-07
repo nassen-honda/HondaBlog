@@ -5,6 +5,9 @@ export const ADMIN_ONE_SCREEN_PATHS = [
   "/admin/projects",
 ] as const;
 
+/** Auth pages: full viewport, no header/footer, one screen no scroll. */
+export const AUTH_STANDALONE_PATHS = ["/login", "/register"] as const;
+
 /** Modal overlay wrapper (centers content, padding). */
 export const MODAL_OVERLAY_CLASS =
   "fixed inset-0 z-50 flex items-center justify-center p-4";

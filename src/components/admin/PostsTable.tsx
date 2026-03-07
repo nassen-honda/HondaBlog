@@ -15,6 +15,7 @@ type PostItem = {
   slug: string;
   date: string;
   status: string;
+  locale: string;
 };
 
 export function PostsTable({
@@ -67,8 +68,8 @@ export function PostsTable({
     <>
       <div className="overflow-x-auto rounded-xl border border-black/10 dark:border-white/10">
         <table className="w-full min-w-[500px] text-left text-sm">
-          <thead>
-            <tr className="border-b border-black/10 dark:border-white/10 bg-black/5 dark:bg-white/5">
+          <thead className="sticky top-0 z-10 bg-white dark:bg-[#0f0f10] shadow-[0_1px_0_0_rgba(0,0,0,0.1)] dark:shadow-[0_1px_0_0_rgba(255,255,255,0.08)]">
+            <tr className="border-b border-black/10 dark:border-white/10">
               <th className="px-4 py-3 font-medium text-text-primary-light dark:text-text-primary-dark">
                 {dict.admin.title}
               </th>
@@ -77,6 +78,9 @@ export function PostsTable({
               </th>
               <th className="px-4 py-3 font-medium text-text-primary-light dark:text-text-primary-dark">
                 {dict.admin.date}
+              </th>
+              <th className="px-4 py-3 font-medium text-text-primary-light dark:text-text-primary-dark">
+                {dict.admin.publishLanguage}
               </th>
               <th className="px-4 py-3 font-medium text-text-primary-light dark:text-text-primary-dark">
                 {dict.admin.status}
@@ -100,6 +104,9 @@ export function PostsTable({
                 </td>
                 <td className="px-4 py-3 text-text-muted-light dark:text-text-muted-dark">
                   {p.date}
+                </td>
+                <td className="px-4 py-3 text-text-muted-light dark:text-text-muted-dark">
+                  {p.locale}
                 </td>
                 <td className="px-4 py-3">
                   <span

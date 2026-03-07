@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { X, FileUp } from "lucide-react";
 import type { Dictionary } from "@/i18n/get-dictionary";
 import { createProject } from "@/app/[locale]/admin/actions/projects";
+import { localeNames } from "@/i18n/config";
 import { MODAL_OVERLAY_CLASS, MODAL_BACKDROP_CLASS, MODAL_CONTENT_CLASS } from "@/constants";
 import { useGlobalLoading } from "@/components/providers/GlobalLoadingProvider";
 
@@ -111,8 +112,12 @@ export function CreateProjectModal({
                   <textarea id="modal-project-description" name="description" rows={2} required className="input-base" />
                 </div>
                 <div>
-                  <label htmlFor="modal-project-slug" className="label-base">{dict.admin.slug} {requiredMark}</label>
-                  <input id="modal-project-slug" name="slug" placeholder="my-project" required className="input-base" />
+                  <label htmlFor="modal-project-locale" className="label-base">{dict.admin.publishLanguage} {requiredMark}</label>
+                  <select id="modal-project-locale" name="locale" required className="input-base cursor-pointer w-full max-w-[12rem]" defaultValue={locale}>
+                    {(Object.entries(localeNames) as [keyof typeof localeNames, string][]).map(([value, label]) => (
+                      <option key={value} value={value}>{label}</option>
+                    ))}
+                  </select>
                 </div>
                 <div>
                   <label htmlFor="modal-project-tags" className="label-base">{dict.admin.tags} {requiredMark}</label>

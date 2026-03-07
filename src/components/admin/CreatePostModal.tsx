@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { X, FileUp } from "lucide-react";
 import type { Dictionary } from "@/i18n/get-dictionary";
 import { createPost } from "@/app/[locale]/admin/actions/posts";
+import { localeNames } from "@/i18n/config";
 import { MODAL_OVERLAY_CLASS, MODAL_BACKDROP_CLASS, MODAL_CONTENT_CLASS } from "@/constants";
 import { useGlobalLoading } from "@/components/providers/GlobalLoadingProvider";
 
@@ -110,11 +111,7 @@ export function CreatePostModal({
                   <label htmlFor="modal-post-description" className="label-base">{dict.admin.description} {requiredMark}</label>
                   <textarea id="modal-post-description" name="description" rows={2} required className="input-base" />
                 </div>
-                <div className="grid grid-cols-3 gap-2">
-                  <div>
-                    <label htmlFor="modal-post-slug" className="label-base">{dict.admin.slug} {requiredMark}</label>
-                    <input id="modal-post-slug" name="slug" placeholder="my-post" required className="input-base" />
-                  </div>
+                <div className="grid grid-cols-2 gap-2">
                   <div>
                     <label htmlFor="modal-post-date" className="label-base">{dict.admin.date} {requiredMark}</label>
                     <input id="modal-post-date" name="date" type="date" defaultValue={today} required className="input-base" />
@@ -126,6 +123,14 @@ export function CreatePostModal({
                       <option value="published">{dict.admin.statusPublished}</option>
                     </select>
                   </div>
+                </div>
+                <div>
+                  <label htmlFor="modal-post-locale" className="label-base">{dict.admin.publishLanguage} {requiredMark}</label>
+                  <select id="modal-post-locale" name="locale" required className="input-base cursor-pointer w-full max-w-[12rem]" defaultValue={locale}>
+                    {(Object.entries(localeNames) as [keyof typeof localeNames, string][]).map(([value, label]) => (
+                      <option key={value} value={value}>{label}</option>
+                    ))}
+                  </select>
                 </div>
                 <div>
                   <label htmlFor="modal-post-tags" className="label-base">{dict.admin.tags} {requiredMark}</label>

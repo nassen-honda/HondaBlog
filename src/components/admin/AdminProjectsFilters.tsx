@@ -2,15 +2,18 @@
 
 import type { Dictionary } from "@/i18n/get-dictionary";
 import { Search } from "lucide-react";
+import { localeNames } from "@/i18n/config";
 
 export function AdminProjectsFilters({
   locale,
   dict,
   search,
+  localeFilter = "all",
 }: {
   locale: string;
   dict: Dictionary;
   search: string;
+  localeFilter?: string;
 }) {
   return (
     <form
@@ -32,6 +35,20 @@ export function AdminProjectsFilters({
           className="w-48 rounded-lg border border-black/10 dark:border-white/20 bg-white dark:bg-white/5 py-2 pl-9 pr-3 text-sm text-text-primary-light dark:text-text-primary-dark focus:outline-none focus:ring-2 focus:ring-system-blue"
         />
       </div>
+      <label htmlFor="admin-projects-locale" className="sr-only">
+        {dict.admin.publishLanguage}
+      </label>
+      <select
+        id="admin-projects-locale"
+        name="locale"
+        defaultValue={localeFilter}
+        className="rounded-lg border border-black/10 dark:border-white/20 bg-white dark:bg-white/5 px-3 py-2 text-sm text-text-primary-light dark:text-text-primary-dark focus:outline-none focus:ring-2 focus:ring-system-blue cursor-pointer"
+      >
+        <option value="all">{dict.admin.all}</option>
+        {(Object.entries(localeNames) as [keyof typeof localeNames, string][]).map(([value, label]) => (
+          <option key={value} value={value}>{label}</option>
+        ))}
+      </select>
       <button
         type="submit"
         className="rounded-lg bg-black/5 dark:bg-white/10 px-3 py-2 text-sm font-medium text-text-primary-light dark:text-text-primary-dark hover:bg-black/10 dark:hover:bg-white/15 transition-colors duration-200 cursor-pointer"

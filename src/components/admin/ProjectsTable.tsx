@@ -13,6 +13,7 @@ type ProjectItem = {
   id: string;
   title: string;
   slug: string;
+  locale: string;
 };
 
 export function ProjectsTable({
@@ -65,13 +66,16 @@ export function ProjectsTable({
     <>
       <div className="overflow-x-auto rounded-xl border border-black/10 dark:border-white/10">
         <table className="w-full min-w-[400px] text-left text-sm">
-          <thead>
-            <tr className="border-b border-black/10 dark:border-white/10 bg-black/5 dark:bg-white/5">
+          <thead className="sticky top-0 z-10 bg-white dark:bg-[#0f0f10] shadow-[0_1px_0_0_rgba(0,0,0,0.1)] dark:shadow-[0_1px_0_0_rgba(255,255,255,0.08)]">
+            <tr className="border-b border-black/10 dark:border-white/10">
               <th className="px-4 py-3 font-medium text-text-primary-light dark:text-text-primary-dark">
                 {dict.admin.title}
               </th>
               <th className="px-4 py-3 font-medium text-text-primary-light dark:text-text-primary-dark">
                 {dict.admin.slug}
+              </th>
+              <th className="px-4 py-3 font-medium text-text-primary-light dark:text-text-primary-dark">
+                {dict.admin.publishLanguage}
               </th>
               <th className="px-4 py-3 font-medium text-text-primary-light dark:text-text-primary-dark w-24">
                 {" "}
@@ -89,6 +93,9 @@ export function ProjectsTable({
                 </td>
                 <td className="px-4 py-3 text-text-muted-light dark:text-text-muted-dark">
                   {p.slug}
+                </td>
+                <td className="px-4 py-3 text-text-muted-light dark:text-text-muted-dark">
+                  {p.locale}
                 </td>
                 <td className="px-4 py-3">
                   <div className="flex items-center gap-2">

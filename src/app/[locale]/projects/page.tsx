@@ -1,8 +1,10 @@
 import { createClient } from "@/lib/supabase/server";
-import { getProjects } from "@/lib/supabase/queries/projects";
-import { ProjectCard } from "@/components/projects/ProjectCard";
+import { getProjectsPage } from "@/lib/supabase/queries/projects";
+import { ProjectsListInfinite } from "@/components/projects/ProjectsListInfinite";
 import { getDictionary } from "@/i18n/get-dictionary";
 import type { Locale } from "@/i18n/config";
+
+const PAGE_SIZE = 12;
 
 export async function generateMetadata({
   params,
@@ -25,7 +27,12 @@ export default async function ProjectsPage({
   const { locale } = await params;
   const dict = getDictionary(locale as Locale);
   const supabase = await createClient();
-  const projects = await getProjects(supabase);
+  const { items: initialProjects, hasMore: initialHasMore } = await getProjectsPage(
+    supabase,
+    locale,
+    1,
+    PAGE_SIZE
+  );
 
   return (
     <main className="min-h-screen pt-24 pb-20 px-4 md:px-6">
@@ -37,11 +44,12 @@ export default async function ProjectsPage({
         <p className="text-text-muted-light dark:text-text-muted-dark mb-12">
           {dict.projects.subtitle}
         </p>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {projects.map((project) => (
-            <ProjectCard key={project.slug} project={project} locale={locale as Locale} />
-          ))}
-        </div>
+        <ProjectsListInfinite
+          initialProjects={initialProjects}
+          initialHasMore={initialHasMore}
+          locale={locale as Locale}
+          dict={dict}
+        />
       </div>
     </main>
   );

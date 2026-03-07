@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { X, FileUp, Trash2 } from "lucide-react";
 import type { Dictionary } from "@/i18n/get-dictionary";
 import type { PostRow } from "@/lib/supabase/queries/posts";
+import { localeNames } from "@/i18n/config";
 import { MODAL_OVERLAY_CLASS, MODAL_BACKDROP_CLASS, MODAL_CONTENT_CLASS } from "@/constants";
 import { useGlobalLoading } from "@/components/providers/GlobalLoadingProvider";
 import { useMessageBox } from "@/components/ui/MessageBox";
@@ -154,6 +155,14 @@ export function EditPostModal({
                       <option value="published">{dict.admin.statusPublished}</option>
                     </select>
                   </div>
+                </div>
+                <div>
+                  <label htmlFor="edit-post-locale" className="label-base">{dict.admin.publishLanguage} {requiredMark}</label>
+                  <select id="edit-post-locale" name="locale" required className="input-base cursor-pointer w-full max-w-[12rem]" defaultValue={post.locale}>
+                    {(Object.entries(localeNames) as [keyof typeof localeNames, string][]).map(([value, label]) => (
+                      <option key={value} value={value}>{label}</option>
+                    ))}
+                  </select>
                 </div>
                 <div>
                   <label htmlFor="edit-post-tags" className="label-base">{dict.admin.tags} {requiredMark}</label>

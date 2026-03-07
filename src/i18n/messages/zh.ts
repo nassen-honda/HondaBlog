@@ -60,6 +60,7 @@ export default {
     backToTop: "回到顶部",
     confirm: "确定",
     cancel: "取消",
+    loading: "加载中…",
   },
   auth: {
     login: "登录",
@@ -106,6 +107,7 @@ export default {
     tags: "标签（逗号分隔）",
     content: "正文（Markdown/MDX）",
     uploadMdFile: "上传 .md 文件（正文内容）",
+    publishLanguage: "发布语言",
     image: "图片 URL",
     imageUrlHint: "到 ImgBB、Imgur 等图床上传后，请粘贴「图片直链」（如 https://i.imgur.com/xxxxx.png），不要用相册链接（imgur.com/a/xxx）。",
     link: "链接",
@@ -118,6 +120,9 @@ export default {
     totalPosts: "文章总数",
     publishedPosts: "已发布",
     totalProjects: "项目总数",
+    prevPage: "上一页",
+    nextPage: "下一页",
+    pageInfo: "第 {current} / {total} 页",
   },
   comments: {
     comments: "评论",

@@ -61,6 +61,7 @@ export default {
     backToTop: "Back to top",
     confirm: "Confirm",
     cancel: "Cancel",
+    loading: "Loading…",
   },
   auth: {
     login: "Log in",
@@ -107,6 +108,7 @@ export default {
     tags: "Tags (comma-separated)",
     content: "Content (Markdown/MDX)",
     uploadMdFile: "Upload .md file (article/project body)",
+    publishLanguage: "Publish language",
     image: "Image URL",
     imageUrlHint: "Upload to ImgBB or Imgur, then paste the **direct image link** (e.g. https://i.imgur.com/xxxxx.png). Album links (imgur.com/a/xxx) will not display.",
     link: "Link",
@@ -119,6 +121,9 @@ export default {
     totalPosts: "Total posts",
     publishedPosts: "Published",
     totalProjects: "Total projects",
+    prevPage: "Previous",
+    nextPage: "Next",
+    pageInfo: "Page {current} of {total}",
   },
   comments: {
     comments: "Comments",

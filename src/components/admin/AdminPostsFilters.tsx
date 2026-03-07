@@ -2,17 +2,20 @@
 
 import type { Dictionary } from "@/i18n/get-dictionary";
 import { Search } from "lucide-react";
+import { localeNames } from "@/i18n/config";
 
 export function AdminPostsFilters({
   locale,
   dict,
   search,
   status,
+  localeFilter = "all",
 }: {
   locale: string;
   dict: Dictionary;
   search: string;
   status: string;
+  localeFilter?: string;
 }) {
   return (
     <form
@@ -34,6 +37,20 @@ export function AdminPostsFilters({
           className="w-48 rounded-lg border border-black/10 dark:border-white/20 bg-white dark:bg-white/5 py-2 pl-9 pr-3 text-sm text-text-primary-light dark:text-text-primary-dark focus:outline-none focus:ring-2 focus:ring-system-blue"
         />
       </div>
+      <label htmlFor="admin-posts-locale" className="sr-only">
+        {dict.admin.publishLanguage}
+      </label>
+      <select
+        id="admin-posts-locale"
+        name="locale"
+        defaultValue={localeFilter}
+        className="rounded-lg border border-black/10 dark:border-white/20 bg-white dark:bg-white/5 px-3 py-2 text-sm text-text-primary-light dark:text-text-primary-dark focus:outline-none focus:ring-2 focus:ring-system-blue cursor-pointer"
+      >
+        <option value="all">{dict.admin.all}</option>
+        {(Object.entries(localeNames) as [keyof typeof localeNames, string][]).map(([value, label]) => (
+          <option key={value} value={value}>{label}</option>
+        ))}
+      </select>
       <label htmlFor="admin-posts-status" className="sr-only">
         {dict.admin.filter}
       </label>

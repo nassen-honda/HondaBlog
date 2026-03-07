@@ -71,6 +71,7 @@ export interface Dictionary {
     backToTop: string;
     confirm: string;
     cancel: string;
+    loading: string;
   };
   admin: {
     dashboard: string;
@@ -106,6 +107,7 @@ export interface Dictionary {
     tags: string;
     content: string;
     uploadMdFile: string;
+    publishLanguage: string;
     image: string;
     imageUrlHint: string;
     link: string;
@@ -118,6 +120,9 @@ export interface Dictionary {
     totalPosts: string;
     publishedPosts: string;
     totalProjects: string;
+    prevPage: string;
+    nextPage: string;
+    pageInfo: string;
   };
   comments: {
     comments: string;

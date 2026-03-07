@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
 import { requireAdmin } from "@/lib/supabase/auth";
 import { getProjectById } from "@/lib/supabase/queries/projects";
+import { generateUniqueSlug } from "@/lib/slug";
 import type { ProjectRow } from "@/lib/supabase/queries/projects";
 
 export async function createProject(
@@ -16,21 +17,24 @@ export async function createProject(
     if (!supabase) return { error: "Service unavailable" };
     const title = formData.get("title") as string;
     const description = formData.get("description") as string;
-    const slug = formData.get("slug") as string;
     const content = (formData.get("content") as string) || "";
     const tagsStr = formData.get("tags") as string;
     const tags = tagsStr ? tagsStr.split(",").map((t) => t.trim()).filter(Boolean) : [];
     const image = (formData.get("image") as string) || null;
     const link = (formData.get("link") as string) || null;
+    const publishLocale = ((formData.get("locale") as string) || "zh") as "zh" | "en";
+
+    const slug = await generateUniqueSlug(supabase, "projects", title, publishLocale);
 
     const { error } = await supabase.from("projects").insert({
       title,
       description: description || "",
-      slug: slug || title.toLowerCase().replace(/\s+/g, "-"),
+      slug,
       content: content || "",
       tags,
       image,
       link,
+      locale: publishLocale,
     });
     if (error) return { error: error.message };
     revalidatePath("/");
@@ -59,6 +63,7 @@ export async function updateProject(
     const tags = tagsStr ? tagsStr.split(",").map((t) => t.trim()).filter(Boolean) : [];
     const image = (formData.get("image") as string) || null;
     const link = (formData.get("link") as string) || null;
+    const publishLocale = ((formData.get("locale") as string) || "zh") as "zh" | "en";
 
     const { error } = await supabase
       .from("projects")
@@ -70,6 +75,7 @@ export async function updateProject(
         tags,
         image,
         link,
+        locale: publishLocale,
         updated_at: new Date().toISOString(),
       })
       .eq("id", id);

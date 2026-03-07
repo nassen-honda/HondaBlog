@@ -16,9 +16,9 @@ interface PageProps {
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
-  const { slug } = await params;
+  const { slug, locale } = await params;
   const supabase = await createClient();
-  const post = await getPostBySlug(supabase, slug);
+  const post = await getPostBySlug(supabase, slug, locale);
   if (!post) return { title: "Post not found" };
   return {
     title: post.title,
@@ -34,7 +34,7 @@ export default async function BlogPostPage({ params }: PageProps) {
   const { slug, locale } = await params;
   const dict = getDictionary(locale as Locale);
   const supabase = await createClient();
-  const post = await getPostBySlug(supabase, slug);
+  const post = await getPostBySlug(supabase, slug, locale);
   if (!post) notFound();
 
   const [contentResult, comments, user, role] = await Promise.all([
