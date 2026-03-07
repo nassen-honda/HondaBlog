@@ -1,0 +1,89 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --shadow-glass-1: 0 4px 24px -1px rgba(0, 0, 0, 0.2), 0 0 0 1px rgba(255, 255, 255, 0.04);
+  --shadow-glass-2: 0 12px 40px -4px rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(255, 255, 255, 0.06);
+  --openclaw-bg: #09090b;
+  --openclaw-grid: rgba(255, 255, 255, 0.03);
+}
+
+body {
+  --font-heading: var(--font-sans);
+}
+
+/* Dark background is handled by fixed StarryBackground; body stays transparent so it shows through */
+
+@layer components {
+  .glass {
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    background-color: rgba(255, 255, 255, 0.76);
+    border: 1px solid rgba(0, 0, 0, 0.06);
+  }
+  .dark .glass {
+    background-color: rgba(255, 255, 255, 0.04);
+    border-color: rgba(255, 255, 255, 0.08);
+  }
+  .glass-light {
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    background-color: rgba(255, 255, 255, 0.8);
+    border: 1px solid rgba(0, 0, 0, 0.06);
+  }
+  .dark .glass-light {
+    background-color: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.18);
+  }
+  .glass-elevated {
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-radius: 1rem;
+    box-shadow: var(--shadow-glass-1);
+    transition: box-shadow 0.25s ease;
+    background-color: rgba(255, 255, 255, 0.85);
+    border: 1px solid rgba(0, 0, 0, 0.06);
+  }
+  .dark .glass-elevated {
+    background-color: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  .glass-elevated:hover {
+    box-shadow: var(--shadow-glass-2);
+  }
+  .section-heading {
+    font-size: 1.125rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+  .section-heading-prefix {
+    opacity: 0.7;
+    margin-right: 0.25rem;
+  }
+  .input-base {
+    @apply w-full rounded-lg border border-black/10 dark:border-white/20 bg-white dark:bg-white/5 px-3 py-2 text-sm text-text-primary-light dark:text-text-primary-dark focus:outline-none focus:ring-2 focus:ring-system-blue;
+  }
+  .label-base {
+    @apply block text-sm font-medium text-text-primary-light dark:text-text-primary-dark mb-1;
+  }
+  .prose-content {
+    @apply prose prose-gray dark:prose-invert max-w-none prose-headings:text-text-primary-light dark:prose-headings:text-text-primary-dark prose-p:text-text-muted-light dark:prose-p:text-text-muted-dark prose-a:text-system-blue prose-strong:text-text-primary-light dark:prose-strong:text-text-primary-dark;
+  }
+  .card-base {
+    @apply rounded-2xl glass-elevated hover:border-system-blue/25 hover:shadow-glass-hover transition-all duration-200 cursor-pointer focus:outline-none focus:ring-2 focus:ring-system-blue focus:ring-offset-2 dark:focus:ring-offset-surface;
+  }
+  .auth-page-container {
+    @apply min-h-screen py-20 px-4 md:px-6 flex items-center justify-center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

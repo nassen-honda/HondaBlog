@@ -1,0 +1,22 @@
+---
+title: Next.js 15 Quick Tips
+description: A few practices for App Router, Server Components, and performance.
+date: "2025-02-09"
+tags: ["Next.js", "React", "performance"]
+---
+
+Building with **Next.js 15** and the App Router? Here are a few tips that help keep things fast and maintainable.
+
+## Prefer Server Components
+
+Keep components as Server Components by default. Only add `"use client"` when you need interactivity, browser APIs, or hooks.
+
+## Explicit fetch caching
+
+In Next.js 15, `fetch` is no longer cached by default. For static or reusable data, set `cache: 'force-cache'` or use `revalidate`.
+
+## Use next/image
+
+Always use the `next/image` component for images so you get optimization and avoid layout shift. Provide `width` and `height` or use `fill` with a sized container.
+
+That's it for now. More posts coming soon.
