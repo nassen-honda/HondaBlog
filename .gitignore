@@ -29,6 +29,21 @@ yarn-error.log*
 # vercel
 .vercel
 
+# supabase
+.supabase
+
+#cursor
+.cursor
+.cursor/
+
+#vscode
+.vscode
+.vscode/
+
+#shared
+.shared
+.shared/
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts
